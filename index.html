@@ -1,256 +1,1294 @@
-<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Sora:wght@600;700&amp;display=swap" data-precedence="default"/><link rel="stylesheet" href="/assets/styles-DqdR2OzD.css" data-precedence="default"/><title>Vitalis — AI Health &amp; Wellness Dashboard</title><meta name="author" content="Lovable"/><meta name="twitter:site" content="@Lovable"/><meta name="description" content="Calculate BMR, TDEE &amp; BMI, screen disease risk, and get AI meal plans, workouts and hydration reminders."/><meta property="og:title" content="Vitalis — AI Health &amp; Wellness Dashboard"/><meta property="og:description" content="Personal biometrics, risk screening, diet, fitness and hydration in one dashboard."/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><link rel="modulepreload" href="/assets/index-Bp74KhcN.js"/><link rel="modulepreload" href="/assets/routes-E3F2UN8l.js"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="icon" href="/favicon.ico" type="image/x-icon"/>
-<style>
-	#lovable-badge {
-		--badge-bg: #1b1b1b;
-		--badge-text: #c5c1b9;
-		--badge-text-hover: #dcdad5;
-		--badge-radius: 6px;
-		--badge-padding: 8px;
-		--badge-gap: 6px;
-		--badge-shadow: 
-			0 0 0 1px rgba(0, 0, 0, 0.88),
-			0 1px 0 0 rgba(0, 0, 0, 0.04),
-			0 2px 2px -1px rgba(0, 0, 0, 0.08),
-			0 4px 4px -2px rgba(0, 0, 0, 0.08),
-			0 8px 8px -4px rgba(0, 0, 0, 0.08),
-			0 16px 16px -8px rgba(0, 0, 0, 0.08);
-		--badge-transition-duration: 0.2s;
-		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
-		--focus-color: #575ECF;
-		--focus-offset: 2px;
-		--focus-width: 2px;
-		
-		position: fixed;
-		bottom: 12px;
-		right: 12px;
-		height: 24px;
-		display: flex;
-		align-items: center;
-		z-index: 1000000;
-		background-color: var(--badge-bg) !important;
-		color: var(--badge-text) !important;
-		border-radius: var(--badge-radius);
-		box-shadow: var(--badge-shadow) !important;
-		font-size: 12px;
-		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-		font-weight: 400 !important;
-		text-transform: none !important;
-		font-feature-settings: normal !important;
-		transform: translateZ(0);
-		will-change: transform, opacity;
-		transition: opacity var(--badge-transition-duration) var(--badge-transition-easing);
-	}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexFit Hub - Ultimate Fitness, Combat & Study Suite</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brandDark: '#0A0F1D',
+                        cardDark: '#111827',
+                        neonBlue: '#3B82F6',
+                        neonMint: '#10B981',
+                        electricCyan: '#06B6D4',
+                        accentPink: '#F43F5E',
+                        accentPurple: '#8B5CF6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0A0F1D; color: #F3F4F6; }
+        h1, h2, h3, h4, .font-heading { font-family: 'Outfit', sans-serif; }
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card-interactive {
+            background: rgba(31, 41, 55, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card-interactive:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.15);
+        }
+        .tab-btn {
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);
+            color: #FFFFFF;
+            box-shadow: 0 4px 20px -2px rgba(6, 182, 212, 0.4);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #374151;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background-color: #111827;
+        }
+        .glow-text {
+            text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-neonBlue selection:text-white dark">
 
-	#lovable-badge.closing {
-		opacity: 0;
-		pointer-events: none;
-	}
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 space-y-2 pointer-events-none"></div>
 
-	#lovable-badge-cta {
-		display: flex;
-		align-items: baseline;
-		gap: var(--badge-gap);
-		box-sizing: border-box;
-		padding: 4px var(--badge-padding) 0;
-		height: 100%;
-		color: inherit;
-		text-decoration: none;
-		white-space: nowrap;
-		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
-		transition: 
-			background-color var(--badge-transition-duration) ease,
-			color var(--badge-transition-duration) ease,
-			transform 0.1s ease;
-	}
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('tab-onboarding')">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-cyan-500 to-emerald-400 flex items-center justify-center text-white text-xl font-black shadow-lg shadow-cyan-500/20">
+                        <i class="fa-solid fa-bolt text-slate-950"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-black tracking-wider uppercase font-heading bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent">APEXFIT<span class="text-white">HUB</span></span>
+                        <span class="block text-[10px] font-bold text-cyan-400/80 uppercase tracking-widest">Performance • Mind • Combat</span>
+                    </div>
+                </div>
 
-	#lovable-badge-cta:hover {
-		background: rgba(255, 255, 255, 0.04);
-		color: var(--badge-text-hover);
-	}
+                <!-- Navigation Tabs (Desktop) -->
+                <nav class="hidden lg:flex items-center space-x-1.5 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800/80">
+                    <button onclick="switchTab('tab-onboarding')" id="btn-tab-onboarding" class="tab-btn active px-4 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Health & Goals</span>
+                    </button>
+                    <button onclick="switchTab('tab-combat')" id="btn-tab-combat" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-hand-fist"></i>
+                        <span>Combat Master</span>
+                    </button>
+                    <button onclick="switchTab('tab-workout')" id="btn-tab-workout" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Video Studio</span>
+                    </button>
+                    <button onclick="switchTab('tab-study')" id="btn-tab-study" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>Mind & Study</span>
+                    </button>
+                    <button onclick="switchTab('tab-tracker')" id="btn-tab-tracker" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>Quests & XP</span>
+                    </button>
+                    <button onclick="switchTab('tab-guide')" id="btn-tab-guide" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-circle-question"></i>
+                        <span>App Guide</span>
+                    </button>
+                </nav>
 
-	#lovable-badge-cta:active {
-		transform: scale(0.98);
-	}
+                <!-- User Level & XP Badge -->
+                <div class="hidden sm:flex items-center space-x-3">
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-1.5 flex items-center space-x-3">
+                        <div class="text-right">
+                            <span class="block text-[10px] font-extrabold uppercase text-slate-400" id="user-level-title">LVL 3 WARRIOR</span>
+                            <span class="text-xs font-extrabold text-cyan-400" id="user-xp-val">450 / 600 XP</span>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white font-extrabold text-xs shadow-md">
+                            ⚡
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-	#lovable-badge-cta:focus {
-		outline: none;
-	}
+        <!-- Mobile Scrollable Navigation Bar -->
+        <div class="lg:hidden flex overflow-x-auto space-x-2 p-2 bg-slate-900 border-t border-slate-800 custom-scrollbar px-4">
+            <button onclick="switchTab('tab-onboarding')" id="mob-btn-tab-onboarding" class="tab-btn active px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap">Health & Goals</button>
+            <button onclick="switchTab('tab-combat')" id="mob-btn-tab-combat" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 whitespace-nowrap">Combat Master</button>
+            <button onclick="switchTab('tab-workout')" id="mob-btn-tab-workout" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 whitespace-nowrap">Video Studio</button>
+            <button onclick="switchTab('tab-study')" id="mob-btn-tab-study" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 whitespace-nowrap">Mind & Study</button>
+            <button onclick="switchTab('tab-tracker')" id="mob-btn-tab-tracker" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 whitespace-nowrap">Quests & XP</button>
+            <button onclick="switchTab('tab-guide')" id="mob-btn-tab-guide" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 whitespace-nowrap">App Guide</button>
+        </div>
+    </header>
 
-	#lovable-badge-cta:focus-visible {
-		outline: var(--focus-width) solid var(--focus-color);
-		outline-offset: var(--focus-offset);
-		z-index: 1;
-	}
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 
-	#lovable-badge-text {
-		line-height: 1;
-	}
+        <!-- ================= TAB 1: PROFILE & HEALTH GOAL ENGINE ================= -->
+        <section id="tab-onboarding" class="space-y-8">
+            <!-- Sleek Western Hero Banner -->
+            <div class="relative rounded-3xl overflow-hidden glass-panel border border-slate-800 p-8 sm:p-10 bg-gradient-to-r from-slate-900 via-slate-900/90 to-blue-950/40">
+                <div class="absolute -right-12 -top-12 opacity-10 text-[180px] font-black pointer-events-none text-cyan-400 font-heading">APEX</div>
+                <div class="relative z-10 max-w-2xl space-y-3">
+                    <span class="inline-flex items-center space-x-2 bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded-full text-xs font-extrabold text-cyan-400 uppercase tracking-widest">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Dynamic Health Engine</span>
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-black font-heading tracking-tight text-white">
+                        Precision Health & Goal Optimization
+                    </h1>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Configure your physical metrics and select your primary goal—whether building lean muscle mass, cutting body fat, or accelerating athletic agility.
+                    </p>
+                </div>
+            </div>
 
-	/* The wordmark baseline sits at y=12 of the 16px logo; an empty 12px box
-	   makes that the flex baseline so the text aligns to it on any system font. */
-	#lovable-badge-logo {
-		position: relative;
-		display: block;
-		width: 52px;
-		height: 12px;
-	}
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- User Form Input Card -->
+                <div class="lg:col-span-5 glass-panel p-6 sm:p-8 rounded-3xl space-y-6">
+                    <div class="flex items-center space-x-3 pb-4 border-b border-slate-800">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-bold text-white font-heading">Biometric Parameters</h2>
+                            <p class="text-xs text-slate-400">Calculates macro ratios and energy needs</p>
+                        </div>
+                    </div>
 
-	#lovable-badge-logo svg {
-		position: absolute;
-		top: 0;
-		left: 0;
-	}
+                    <form id="healthEngineForm" onsubmit="calculateHealthEngine(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Athlete Name</label>
+                            <input type="text" id="inp-name" value="Alex Rivera" required class="w-full px-4 py-3 bg-slate-900 border border-slate-800 rounded-xl text-sm font-semibold text-white focus:outline-none focus:border-cyan-500">
+                        </div>
 
-	#lovable-badge-divider {
-		width: 1px;
-		height: 24px;
-		background-color: rgba(255, 255, 255, 0.04);
-		flex-shrink: 0;
-	}
+                        <div class="grid grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Age</label>
+                                <input type="number" id="inp-age" min="10" max="90" value="18" required class="w-full px-3 py-3 bg-slate-900 border border-slate-800 rounded-xl text-sm font-semibold text-white focus:outline-none focus:border-cyan-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Height (cm)</label>
+                                <input type="number" id="inp-height" min="100" max="230" value="178" required class="w-full px-3 py-3 bg-slate-900 border border-slate-800 rounded-xl text-sm font-semibold text-white focus:outline-none focus:border-cyan-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Weight (kg)</label>
+                                <input type="number" id="inp-weight" min="30" max="220" value="72" required class="w-full px-3 py-3 bg-slate-900 border border-slate-800 rounded-xl text-sm font-semibold text-white focus:outline-none focus:border-cyan-500">
+                            </div>
+                        </div>
 
-	#lovable-badge-close {
-		width: 24px;
-		height: 24px;
-		min-width: 24px;
-		min-height: 24px;
-		cursor: pointer;
-		background: none;
-		border: none;
-		padding: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
-		flex-shrink: 0;
-		transition: 
-			background-color var(--badge-transition-duration) ease,
-			transform 0.1s ease;
-	}
+                        <div>
+                            <!-- HEALTH GOAL SELECTOR -->
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-cyan-400 mb-1.5">
+                                <i class="fa-solid fa-bullseye mr-1"></i> Health Goal Strategy
+                            </label>
+                            <select id="inp-goal" class="w-full px-4 py-3 bg-slate-900 border border-cyan-500/50 rounded-xl text-sm font-bold text-white focus:outline-none focus:border-cyan-400">
+                                <option value="hypertrophy">Gain Muscle / Hypertrophy</option>
+                                <option value="fatloss">Lose Fat & Shred</option>
+                                <option value="bulk">Gain Weight / Heavy Bulk</option>
+                                <option value="healthy_fat">Gain Body Fat / Healthy Mass</option>
+                                <option value="agility">Increase Agility, Speed & Performance</option>
+                                <option value="maintain">Maintain Weight & Vitality</option>
+                            </select>
+                        </div>
 
-	#lovable-badge-close:hover {
-		background: rgba(255, 255, 255, 0.04);
-	}
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Gender</label>
+                                <select id="inp-gender" class="w-full px-3 py-3 bg-slate-900 border border-slate-800 rounded-xl text-sm font-semibold text-white focus:outline-none focus:border-cyan-500">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Non-Binary / Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Activity Level</label>
+                                <select id="inp-activity" class="w-full px-3 py-3 bg-slate-900 border border-slate-800 rounded-xl text-sm font-semibold text-white focus:outline-none focus:border-cyan-500">
+                                    <option value="1.375">Moderate (3-4 days/wk)</option>
+                                    <option value="1.55">High (5-6 days/wk)</option>
+                                    <option value="1.725">Athlete (Daily Training)</option>
+                                </select>
+                            </div>
+                        </div>
 
-	#lovable-badge-close:active {
-		transform: scale(0.92);
-	}
+                        <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-400 hover:from-blue-500 hover:to-emerald-300 text-slate-950 font-black tracking-wider uppercase font-heading rounded-xl shadow-lg shadow-cyan-500/20 transition-all">
+                            Recalculate Apex Plan
+                        </button>
+                    </form>
+                </div>
 
-	#lovable-badge-close:focus {
-		outline: none;
-	}
+                <!-- Live Metrics & Dynamic Meal Strategy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Metrics Cards Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="glass-panel p-4 rounded-2xl border border-slate-800 text-center">
+                            <span class="block text-[10px] font-extrabold uppercase tracking-widest text-slate-400">BMI Rating</span>
+                            <span class="text-2xl font-black text-cyan-400 font-heading mt-1 block" id="out-bmi">22.7</span>
+                            <span class="text-[11px] font-bold text-emerald-400" id="out-bmi-status">Optimal Range</span>
+                        </div>
+                        <div class="glass-panel p-4 rounded-2xl border border-slate-800 text-center">
+                            <span class="block text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Daily Calories</span>
+                            <span class="text-2xl font-black text-emerald-400 font-heading mt-1 block" id="out-calories">2,650 kcal</span>
+                            <span class="text-[11px] font-bold text-slate-400" id="out-cal-note">+250 Surround Deficit</span>
+                        </div>
+                        <div class="glass-panel p-4 rounded-2xl border border-slate-800 text-center">
+                            <span class="block text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Hydration Target</span>
+                            <span class="text-2xl font-black text-blue-400 font-heading mt-1 block" id="out-water">3.2 Liters</span>
+                            <span class="text-[11px] font-bold text-slate-400">10-12 Glasses</span>
+                        </div>
+                        <div class="glass-panel p-4 rounded-2xl border border-slate-800 text-center">
+                            <span class="block text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Sleep Goal</span>
+                            <span class="text-2xl font-black text-purple-400 font-heading mt-1 block" id="out-sleep">8.5 Hours</span>
+                            <span class="text-[11px] font-bold text-slate-400">Deep Recovery</span>
+                        </div>
+                    </div>
 
-	#lovable-badge-close:focus-visible {
-		outline: var(--focus-width) solid var(--focus-color);
-		outline-offset: calc(var(--focus-offset) * -1);
-		z-index: 1;
-	}
+                    <!-- Macro Breakdown Card -->
+                    <div class="glass-panel p-6 rounded-3xl space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <h3 class="font-bold text-white text-base font-heading">Target Macronutrient Ratio</h3>
+                            <span class="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/30" id="out-goal-tag">Hypertrophy Plan</span>
+                        </div>
 
-	#lovable-badge-close svg path {
-		fill: var(--badge-text);
-		transition: fill var(--badge-transition-duration) ease;
-	}
+                        <!-- Progress Bar Macros -->
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-cyan-400">Protein (30%)</span>
+                                    <span class="text-slate-300" id="macro-protein">180g</span>
+                                </div>
+                                <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden">
+                                    <div id="bar-protein" class="bg-cyan-400 h-full rounded-full" style="width: 30%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-emerald-400">Carbohydrates (50%)</span>
+                                    <span class="text-slate-300" id="macro-carbs">310g</span>
+                                </div>
+                                <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden">
+                                    <div id="bar-carbs" class="bg-emerald-400 h-full rounded-full" style="width: 50%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-purple-400">Healthy Fats (20%)</span>
+                                    <span class="text-slate-300" id="macro-fats">60g</span>
+                                </div>
+                                <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden">
+                                    <div id="bar-fats" class="bg-purple-400 h-full rounded-full" style="width: 20%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-	#lovable-badge-close:hover svg path {
-		fill: var(--badge-text-hover);
-	}
+                    <!-- Goal-Specific Meal Blueprint -->
+                    <div class="glass-panel p-6 rounded-3xl space-y-4">
+                        <h3 class="font-bold text-white text-base font-heading flex items-center space-x-2">
+                            <i class="fa-solid fa-utensils text-cyan-400"></i>
+                            <span>Custom Goal Meal Blueprint</span>
+                        </h3>
 
-	@media (prefers-reduced-motion: reduce) {
-		#lovable-badge,
-		#lovable-badge-cta,
-		#lovable-badge-close,
-		#lovable-badge-close svg path {
-			transition: none;
-		}
-		
-		#lovable-badge-cta:active,
-		#lovable-badge-close:active {
-			transform: none;
-		}
-	}
+                        <div id="meal-plan-container" class="space-y-3 text-xs">
+                            <!-- Dynamically generated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-	@media (prefers-contrast: high) {
-		#lovable-badge {
-			--badge-bg: #000;
-			--badge-text: #fff;
-			--badge-text-hover: #fff;
-			border: 2px solid currentColor;
-		}
-		
-		#lovable-badge-cta:focus-visible,
-		#lovable-badge-close:focus-visible {
-			outline-width: 3px;
-		}
-	}
-</style>
-<script defer src="/__l5e/events.1851fa895e86309c.js" data-artifact-kind="dwl_content_hash" data-artifact-id="4e2153055ebf3f9bd6d62efcccafd6996b7a01a098766271d9ca94ed8dcd26df" data-commit-sha="0c87fe1c895a89caea7d2383cba674cd37c1b141" data-context-token="v1.eyJwcm9qZWN0X2lkIjoibG92cF8wMWdiN3c4dHdkOWtwYjc0c2p6amNuNHExcSIsImFydGlmYWN0X2tpbmQiOiJkd2xfY29udGVudF9oYXNoIiwiYXJ0aWZhY3RfaWQiOiI0ZTIxNTMwNTVlYmYzZjliZDZkNjJlZmNjY2FmZDY5OTZiN2EwMWEwOTg3NjYyNzFkOWNhOTRlZDhkY2QyNmRmIiwiY29tbWl0X3NoYSI6IjBjODdmZTFjODk1YTg5Y2FlYTdkMjM4M2NiYTY3NGNkMzdjMWIxNDEiLCJleHAiOjE3OTg3Mjk3NzV9.LHCsPU-I6xTKx-I0NbRHk3mN3_XVx76ty57KKSf9Ycs" data-autocapture="1" data-consent="1"></script><meta name="twitter:title" content="Vitalis — AI Health &amp;amp; Wellness Dashboard"><meta name="twitter:description" content="Personal biometrics, risk screening, diet, fitness and hydration in one dashboard."><meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_01gb7w8twd9kpb74sjzjcn4q1q/b9d991d98b27db3227c27cec05989a32_1793030565045.png"><meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_01gb7w8twd9kpb74sjzjcn4q1q/b9d991d98b27db3227c27cec05989a32_1793030565045.png"></head><body><!--$--><div class="mx-auto min-h-screen max-w-6xl px-4 pb-16 pt-6"><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section><header class="glass mb-5 flex flex-wrap items-center justify-between gap-4 bg-hero p-5 text-primary-foreground"><div class="flex items-center gap-3"><div class="grid h-11 w-11 place-items-center rounded-2xl bg-primary-foreground/20"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-pulse h-6 w-6" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path></svg></div><div><h1 class="text-xl font-bold sm:text-2xl">Vitalis</h1><p class="text-xs opacity-85">Your AI health &amp; wellness companion</p></div></div><div class="flex gap-5 text-sm"><div><span class="block text-[10px] uppercase opacity-75">BMI</span><b class="font-display text-lg">24.5</b></div><div><span class="block text-[10px] uppercase opacity-75">TDEE</span><b class="font-display text-lg">2633</b></div><div><span class="block text-[10px] uppercase opacity-75">Water</span><b class="font-display text-lg">0<!-- -->%</b></div></div></header><nav class="glass sticky top-3 z-20 mb-5 flex gap-1 overflow-x-auto p-1.5"><button class="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold transition-all bg-hero text-primary-foreground shadow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user h-4 w-4" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span>Biometrics</span></button><button class="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold transition-all text-muted-foreground hover:bg-muted"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-plus h-4 w-4" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="M9 12h6"></path><path d="M12 9v6"></path></svg><span>Risk Screener</span></button><button class="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold transition-all text-muted-foreground hover:bg-muted"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-utensils h-4 w-4" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg><span>Diet</span></button><button class="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold transition-all text-muted-foreground hover:bg-muted"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dumbbell h-4 w-4" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"></path><path d="m2.5 21.5 1.4-1.4"></path><path d="m20.1 3.9 1.4-1.4"></path><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"></path><path d="m9.6 14.4 4.8-4.8"></path></svg><span>Fitness</span></button><button class="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold transition-all text-muted-foreground hover:bg-muted"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets h-4 w-4" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path></svg><span>Hydration</span></button></nav><main><div class="grid gap-5 lg:grid-cols-5"><div class="glass p-5 animate-rise lg:col-span-3"><div class="mb-4 flex items-center gap-3"><div class="grid h-10 w-10 place-items-center rounded-xl bg-hero text-primary-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user h-5 w-5" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div><div><h2 class="text-lg font-semibold">Your Biometrics</h2><p class="text-xs text-muted-foreground">Everything updates instantly</p></div></div><div class="grid gap-4 sm:grid-cols-2"><div><span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Age</span><input type="number" class="field" min="10" max="100" value="30"/></div><div><span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Gender</span><div class="flex flex-wrap gap-1 rounded-xl bg-muted p-1"><button type="button" class="flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-all bg-primary text-primary-foreground shadow">Male</button><button type="button" class="flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-all text-muted-foreground hover:text-foreground">Female</button></div></div><div><div class="flex items-center justify-between"><span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Height</span><button class="text-xs font-semibold text-primary">Switch to <!-- -->ft/in</button></div><input type="number" class="field" value="175"/></div><div><div class="flex items-center justify-between"><span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Weight</span><button class="text-xs font-semibold text-primary">Switch to <!-- -->lbs</button></div><input type="number" class="field" value="75"/></div><div class="sm:col-span-2"><span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Target Goal</span><div class="flex flex-wrap gap-1 rounded-xl bg-muted p-1"><button type="button" class="flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-all text-muted-foreground hover:text-foreground">Weight Loss</button><button type="button" class="flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-all text-muted-foreground hover:text-foreground">Muscle Gain</button><button type="button" class="flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-all bg-primary text-primary-foreground shadow">Maintenance</button></div></div><div class="sm:col-span-2"><span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Diet Preference</span><div class="flex flex-wrap gap-1 rounded-xl bg-muted p-1"><button type="button" class="flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-all bg-primary text-primary-foreground shadow">Balanced</button><button type="button" class="flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-all text-muted-foreground hover:text-foreground">Vegan</button><button type="button" class="flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-all text-muted-foreground hover:text-foreground">Keto</button><button type="button" class="flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-all text-muted-foreground hover:text-foreground">Vegetarian</button></div></div><div class="sm:col-span-2"><span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Daily Activity Level</span><select class="field"><option value="sedentary">Sedentary (desk job)</option><option value="light">Light (1–3 days/wk)</option><option value="moderate" selected="">Moderate (3–5 days/wk)</option><option value="active">Active (6–7 days/wk)</option><option value="athlete">Athlete (2x/day)</option></select></div></div></div><div class="space-y-5 lg:col-span-2"><div class="glass p-5 animate-rise"><div class="mb-4 flex items-center gap-3"><div class="grid h-10 w-10 place-items-center rounded-xl bg-hero text-primary-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-pulse h-5 w-5" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path></svg></div><div><h2 class="text-lg font-semibold">Body Mass Index</h2></div></div><div class="flex items-end justify-between"><span class="font-display text-5xl font-bold">24.5</span><span class="rounded-full border px-2.5 py-0.5 text-xs font-bold bg-risk-low/15 text-risk-low border-risk-low/40">Low Risk</span></div><p class="mt-1 text-sm text-muted-foreground">Healthy weight</p><div class="relative mt-4 h-3 rounded-full" style="background:linear-gradient(90deg, var(--risk-moderate) 0 18%, var(--risk-low) 18% 45%, var(--risk-elevated) 45% 70%, var(--risk-high) 70%)"><div class="absolute -top-1 h-5 w-1.5 rounded-full bg-foreground transition-all duration-500" style="left:44.642857142857146%"></div></div><div class="mt-1 flex justify-between text-[10px] text-muted-foreground"><span>12</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div></div><div class="grid grid-cols-2 gap-3"><div class="glass animate-rise p-4"><div class="flex items-center gap-1.5 text-xs font-semibold text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame h-4 w-4" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></svg>BMR</div><div class="mt-1 font-display text-2xl font-bold">1,699</div><div class="text-xs text-muted-foreground">kcal/day</div></div><div class="glass animate-rise p-4"><div class="flex items-center gap-1.5 text-xs font-semibold text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity h-4 w-4" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>TDEE</div><div class="mt-1 font-display text-2xl font-bold">2,633</div><div class="text-xs text-muted-foreground">kcal/day</div></div><div class="glass animate-rise p-4"><div class="flex items-center gap-1.5 text-xs font-semibold text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gauge h-4 w-4" aria-hidden="true"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>Goal Target</div><div class="mt-1 font-display text-2xl font-bold">2,633</div><div class="text-xs text-muted-foreground">kcal/day</div></div><div class="glass animate-rise p-4"><div class="flex items-center gap-1.5 text-xs font-semibold text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets h-4 w-4" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path></svg>Water</div><div class="mt-1 font-display text-2xl font-bold">3.15</div><div class="text-xs text-muted-foreground">litres/day</div></div></div><div class="glass animate-rise p-4"><span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Calorie budget vs TDEE</span><div class="h-2 w-full overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full transition-all duration-700 bg-hero" style="width:89.77156495056256%"></div></div></div></div></div></main></div><script>(function(a,f){let l;try{l=JSON.parse(sessionStorage.getItem(a)||"{}")}catch{return}const n=l?.[f||history.state?.__TSR_key];let c=!1;for(const t in n){const e=n[t],o=e?.scrollX,s=e?.scrollY;if(Number.isFinite(o)&&Number.isFinite(s)){if(t==="window")scrollTo(o,s),c=!0;else if(t)try{const r=document.querySelector(t);r&&(r.scrollLeft=o,r.scrollTop=s)}catch{}}}if(c)return;const i=location.hash.slice(1);if(i){const t=history.state?.__hashScrollIntoViewOptions??!0;if(t){const e=document.getElementById(i);e&&e.scrollIntoView(t)}return}scrollTo(0,0)})("tsr-scroll-restoration-v1_3");document.currentScript.remove()</script><!--/$--><script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-Bp74KhcN.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-Bp74KhcN.js"}}]},"/":$R[8]={preloads:$R[9]=["/assets/routes-E3F2UN8l.js"]}}},matches:$R[10]=[$R[11]={i:"__root__",u:1796137775738,s:"success",ssr:!0},$R[12]={i:"",u:1796137775738,s:"success",ssr:!0}]})($R["tsr"]);$_TSR.e();{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script><script type="module" async="" src="/assets/index-Bp74KhcN.js"></script><script>document.currentScript.remove();/*$tsr-stream-boundary*/</script>
-<aside
-	id="lovable-badge"
-	role="complementary"
-	dir="ltr"
-	lang="en"
-	aria-label="Edit with Lovable">
-	<a
-		id="lovable-badge-cta" 
-		target="_blank" 
-		href="https://lovable.dev/projects/lovp_01gb7w8twd9kpb74sjzjcn4q1q?utm_source=lovable-badge"
-		rel="noopener nofollow"
-		aria-label="Edit with Lovable">
-		<span id="lovable-badge-text">Edit with</span>
-		<span id="lovable-badge-logo"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">
-  <path fill="#FCFBF8" fill-rule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clip-rule="evenodd"/>
-  <path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z"/>
-  <path fill="url(#a)" fill-rule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clip-rule="evenodd"/>
-  <defs>
-    <radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse">
-      <stop offset=".106" stop-color="#FE7B02"/>
-      <stop offset=".394" stop-color="#FE3F21"/>
-      <stop offset=".608" stop-color="#F858BC"/>
-      <stop offset=".929" stop-color="#575ECF"/>
-    </radialGradient>
-  </defs>
-</svg>
+        <!-- ================= TAB 2: AI MARTIAL ARTS & COMBAT MASTER ================= -->
+        <section id="tab-combat" class="hidden space-y-8">
+            <div class="rounded-3xl overflow-hidden glass-panel border border-slate-800 p-8 bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-flex items-center space-x-2 bg-indigo-500/10 border border-indigo-500/30 px-3 py-1 rounded-full text-xs font-extrabold text-indigo-400 uppercase tracking-widest">
+                        <i class="fa-solid fa-hand-fist"></i>
+                        <span>Multidisciplinary Combat Engine</span>
+                    </span>
+                    <h2 class="text-3xl font-black font-heading text-white">Global Martial Arts Master</h2>
+                    <p class="text-slate-400 text-sm">Explore technique breakdowns, stance geometry, tactical philosophies, and ask the AI Coach combat questions!</p>
+                </div>
+            </div>
 
-</span>
-	</a>
-	
-	<span id="lovable-badge-divider" aria-hidden="true"></span>
-	
-	<button 
-		id="lovable-badge-close"
-		aria-label="Dismiss"
-		title="Dismiss"
-		type="button">
-		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">
-			<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z"/>
-		</svg>
-	</button>
-</aside>
-<script>
-	(() => {
-		if (window.self !== window.top || navigator.userAgent.includes('puppeteer')) {
-			const badge = document.querySelector('#lovable-badge');
-			if (badge) {
-				badge.style.display = 'none';
-			}
-			return;
-		}
+            <!-- Discipline Selector Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2" id="martial-arts-buttons">
+                <!-- Dynamically Populated by JS -->
+            </div>
 
-		const closeButton = document.querySelector('#lovable-badge-close');
-		if (closeButton) {
-			closeButton.addEventListener('click', function(event) {
-				event.preventDefault();
-				event.stopPropagation();
-				const badge = document.querySelector('#lovable-badge');
-				if (badge) {
-					badge.classList.add('closing');
-					setTimeout(function() {
-						if (badge) {
-							badge.style.display = 'none';
-						}
-					}, 240);
-				}
-			});
-		}
-	})();
-</script>
-</body></html>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Selected Martial Art Detail View -->
+                <div class="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl space-y-6">
+                    <div class="flex items-start justify-between border-b border-slate-800 pb-4">
+                        <div>
+                            <span class="text-xs font-extrabold text-cyan-400 uppercase tracking-wider" id="ma-category">Striking Art</span>
+                            <h3 class="text-2xl font-black text-white font-heading mt-0.5" id="ma-title">Western Boxing</h3>
+                            <p class="text-xs text-slate-400 mt-1" id="ma-origin">Origin: Classical Greece & Great Britain</p>
+                        </div>
+                        <span class="px-3 py-1 bg-slate-800 border border-slate-700 rounded-full text-xs font-extrabold text-slate-300" id="ma-level">Stances & Combos</span>
+                    </div>
+
+                    <!-- Philosophy & Breakdown -->
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1">Core Philosophy</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800/80" id="ma-philosophy">
+                                The sweet science of punch mechanics, distance control, slip defense, and footwork rhythm.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Key Technique Breakdown</h4>
+                            <div class="space-y-2" id="ma-techniques-list">
+                                <!-- Dynamic List -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Embedded Demo Video -->
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Technique Video Demo</h4>
+                        <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black shadow-inner border border-slate-800">
+                            <iframe id="ma-iframe" class="w-full h-full" src="https://www.youtube.com/embed/5T-W6yU1xsc" title="Martial Art Technique Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Combat Assistant Chat -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl border border-slate-800 flex flex-col h-[600px]">
+                    <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/60 rounded-t-3xl">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
+                            <span class="font-bold text-xs uppercase tracking-wider text-white">Sensei AI - Tactical Coach</span>
+                        </div>
+                        <span class="text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2 py-0.5 rounded font-bold">Gemini 3 Flash</span>
+                    </div>
+
+                    <div id="ai-combat-chat" class="flex-grow p-4 overflow-y-auto space-y-4 custom-scrollbar text-xs">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold shrink-0">S</div>
+                            <div class="bg-slate-900 p-3.5 rounded-2xl rounded-tl-none text-slate-300 leading-relaxed border border-slate-800">
+                                Greetings! I am your AI Combat Master. Ask me how to improve your Boxing jab, refine your Muay Thai clinch, defend against a BJJ armbar, or organize speed agility drills!
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 border-t border-slate-800 bg-slate-900/40 rounded-b-3xl">
+                        <form onsubmit="handleCombatAIChat(event)" class="flex gap-2">
+                            <input type="text" id="combat-ai-input" placeholder="Ask: 'How do I generate power in a roundhouse kick?'" required class="flex-grow px-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-400">
+                            <button type="submit" class="px-4 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black rounded-xl text-xs transition-all">
+                                Send
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: EXERCISE & MOVEMENT VIDEO STUDIO ================= -->
+        <section id="tab-workout" class="hidden space-y-8">
+            <div class="rounded-3xl overflow-hidden glass-panel border border-slate-800 p-8 bg-gradient-to-r from-slate-900 via-cyan-950/30 to-slate-900 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <span class="inline-flex items-center space-x-2 bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded-full text-xs font-extrabold text-cyan-400 uppercase tracking-widest">
+                        <i class="fa-solid fa-film"></i>
+                        <span>Movement Video Studio</span>
+                    </span>
+                    <h2 class="text-3xl font-black font-heading text-white">Video Training Library & Live Finder</h2>
+                    <p class="text-slate-400 text-sm">Watch categorized technique drills or search YouTube directly for custom workouts!</p>
+                </div>
+            </div>
+
+            <!-- Controls: Category Filters & Live Search -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+                    <button onclick="filterStudioVideos('all')" class="studio-filter-btn px-4 py-2 bg-cyan-500 text-slate-950 font-extrabold text-xs rounded-xl shadow-md">All Drills</button>
+                    <button onclick="filterStudioVideos('speed')" class="studio-filter-btn px-4 py-2 bg-slate-900 text-slate-400 hover:text-white font-bold text-xs rounded-xl border border-slate-800">Speed & Sprints</button>
+                    <button onclick="filterStudioVideos('strength')" class="studio-filter-btn px-4 py-2 bg-slate-900 text-slate-400 hover:text-white font-bold text-xs rounded-xl border border-slate-800">Strength & Mass</button>
+                    <button onclick="filterStudioVideos('combat')" class="studio-filter-btn px-4 py-2 bg-slate-900 text-slate-400 hover:text-white font-bold text-xs rounded-xl border border-slate-800">Combat Drills</button>
+                    <button onclick="filterStudioVideos('mobility')" class="studio-filter-btn px-4 py-2 bg-slate-900 text-slate-400 hover:text-white font-bold text-xs rounded-xl border border-slate-800">Mobility & Yoga</button>
+                </div>
+
+                <div class="flex gap-2 w-full sm:w-72">
+                    <input type="text" id="studio-search-input" placeholder="Search custom video..." class="w-full px-3.5 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-400">
+                    <button onclick="searchCustomVideo()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Video Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="studio-video-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: MIND & STUDY MASTERY LAB ================= -->
+        <section id="tab-study" class="hidden space-y-8">
+            <div class="rounded-3xl overflow-hidden glass-panel border border-slate-800 p-8 bg-gradient-to-r from-slate-900 via-purple-950/40 to-slate-900 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <span class="inline-flex items-center space-x-2 bg-purple-500/10 border border-purple-500/30 px-3 py-1 rounded-full text-xs font-extrabold text-purple-400 uppercase tracking-widest">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>Academic & Focus Suite</span>
+                    </span>
+                    <h2 class="text-3xl font-black font-heading text-white">Mind & Study Mastery Lab</h2>
+                    <p class="text-slate-400 text-sm">Integrate athletic conditioning with study discipline! Use the Pomodoro timer, study reminders, sports science flashcards, and trivia.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Pomodoro Engine & Study Reminder Setup -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Pomodoro Timer -->
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl text-center space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-purple-400">Pomodoro Focus Timer</span>
+                            <span class="text-xs font-bold text-slate-400" id="study-session-count">Sessions: 0 Completed</span>
+                        </div>
+
+                        <div class="py-6 bg-slate-900/80 rounded-3xl border border-slate-800">
+                            <div class="text-6xl font-black text-white font-mono tracking-wider glow-text" id="pomo-timer-display">25:00</div>
+                            <span class="text-xs font-bold text-slate-400 mt-2 block" id="pomo-status-text">Ready to Focus</span>
+                        </div>
+
+                        <!-- Timer Controls -->
+                        <div class="flex justify-center space-x-3">
+                            <button onclick="togglePomoTimer()" id="pomo-start-btn" class="px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs uppercase rounded-xl shadow-lg shadow-purple-500/20 transition-all">
+                                <i class="fa-solid fa-play mr-1"></i> Start Session
+                            </button>
+                            <button onclick="resetPomoTimer()" class="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-extrabold text-xs rounded-xl transition-all">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Study Reminder Manager -->
+                    <div class="glass-panel p-6 rounded-3xl space-y-4">
+                        <h3 class="font-bold text-white text-sm font-heading flex items-center space-x-2">
+                            <i class="fa-solid fa-bell text-purple-400"></i>
+                            <span>Automated Study Reminders</span>
+                        </h3>
+
+                        <form onsubmit="addStudyReminder(event)" class="space-y-2">
+                            <input type="text" id="rem-title" placeholder="Reminder title (e.g. 'Math Exam Prep')" required class="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-purple-400">
+                            <div class="flex gap-2">
+                                <input type="number" id="rem-minutes" min="1" max="180" value="15" required class="w-24 px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-purple-400" placeholder="Mins">
+                                <button type="submit" class="flex-grow py-2 bg-purple-600/30 border border-purple-500/40 text-purple-300 font-bold text-xs rounded-xl hover:bg-purple-600/50">
+                                    Set Alert
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="reminders-list" class="space-y-2 max-h-40 overflow-y-auto custom-scrollbar text-xs">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcards & Trivia Quiz -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Interactive Sports & Anatomy Flashcard -->
+                    <div class="glass-panel p-6 rounded-3xl space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <h3 class="font-bold text-white text-sm font-heading flex items-center space-x-2">
+                                <i class="fa-solid fa-clone text-cyan-400"></i>
+                                <span>Sports Science & Anatomy Flashcards</span>
+                            </h3>
+                            <span class="text-xs text-slate-400" id="card-index-indicator">Card 1 of 5</span>
+                        </div>
+
+                        <!-- Card Flip Area -->
+                        <div onclick="flipStudyCard()" class="h-48 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border border-indigo-500/30 rounded-2xl p-6 flex items-center justify-center text-center cursor-pointer shadow-lg hover:border-indigo-400 transition-all relative">
+                            <span class="absolute top-3 right-4 text-[10px] text-indigo-400 font-extrabold uppercase tracking-widest">Click to flip 🔄</span>
+                            <div class="text-base font-bold text-slate-100" id="flashcard-display">
+                                Loading Flashcard...
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center pt-1">
+                            <button onclick="prevStudyCard()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 font-bold text-xs rounded-xl border border-slate-800">← Previous</button>
+                            <button onclick="nextStudyCard()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 font-bold text-xs rounded-xl border border-slate-800">Next →</button>
+                        </div>
+                    </div>
+
+                    <!-- Micro-Quiz Trivia Game -->
+                    <div class="glass-panel p-6 rounded-3xl space-y-4">
+                        <h3 class="font-bold text-white text-sm font-heading flex items-center space-x-2">
+                            <i class="fa-solid fa-award text-emerald-400"></i>
+                            <span>Micro-Trivia Challenge</span>
+                        </h3>
+                        <div id="study-quiz-container" class="space-y-3">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 5: GAMIFIED DAILY QUESTS & XP ================= -->
+        <section id="tab-tracker" class="hidden space-y-8">
+            <div class="rounded-3xl overflow-hidden glass-panel border border-slate-800 p-8 bg-gradient-to-r from-slate-900 via-emerald-950/30 to-slate-900 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <span class="inline-flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-extrabold text-emerald-400 uppercase tracking-widest">
+                        <i class="fa-solid fa-trophy"></i>
+                        <span>Warrior Gamification System</span>
+                    </span>
+                    <h2 class="text-3xl font-black font-heading text-white">Daily Quests & Progression</h2>
+                    <p class="text-slate-400 text-sm">Earn XP by ticking off daily health habits and unlock prestigious combat badges!</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Daily Checklist -->
+                <div class="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                        <div>
+                            <h3 class="font-bold text-white text-lg font-heading">Daily Quest Objectives</h3>
+                            <p class="text-xs text-slate-400">Resets every 24 hours</p>
+                        </div>
+                        <span class="text-xs font-black bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-3 py-1.5 rounded-full" id="quest-count-badge">0 / 5 Done</span>
+                    </div>
+
+                    <div class="space-y-3" id="quest-checklist-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- XP Bar & Badges Matrix -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- XP Overview -->
+                    <div class="glass-panel p-6 rounded-3xl space-y-4">
+                        <h3 class="font-bold text-white text-sm font-heading">XP Rank Progression</h3>
+                        
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-slate-400">Current Rank: <span class="text-cyan-400 font-extrabold">Level 3 Warrior</span></span>
+                                <span class="text-emerald-400" id="xp-num-display">450 / 600 XP</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-3 overflow-hidden border border-slate-800">
+                                <div id="xp-progress-bar" class="bg-gradient-to-r from-blue-500 to-emerald-400 h-full rounded-full transition-all duration-500" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Badges -->
+                    <div class="glass-panel p-6 rounded-3xl space-y-4">
+                        <h3 class="font-bold text-white text-sm font-heading flex items-center space-x-2">
+                            <i class="fa-solid fa-medal text-cyan-400"></i>
+                            <span>Achievement Badges</span>
+                        </h3>
+
+                        <div class="grid grid-cols-2 gap-3" id="badges-grid-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 6: INTERACTIVE TUTORIAL & GUIDE ================= -->
+        <section id="tab-guide" class="hidden space-y-8">
+            <div class="rounded-3xl overflow-hidden glass-panel border border-slate-800 p-8 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <span class="inline-flex items-center space-x-2 bg-slate-700/50 border border-slate-600 px-3 py-1 rounded-full text-xs font-extrabold text-slate-300 uppercase tracking-widest">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>System Documentation</span>
+                    </span>
+                    <h2 class="text-3xl font-black font-heading text-white">App Tutorial & Walkthrough</h2>
+                    <p class="text-slate-400 text-sm">Learn how to maximize ApexFit Hub for your training, diet, combat drills, and academic success.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Video Walkthrough -->
+                <div class="lg:col-span-7 glass-panel p-6 rounded-3xl space-y-4">
+                    <h3 class="font-bold text-white text-sm font-heading flex items-center space-x-2">
+                        <i class="fa-circle-play text-cyan-400"></i>
+                        <span>Video User Manual</span>
+                    </h3>
+                    <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black shadow-lg border border-slate-800">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/5T-W6yU1xsc" title="ApexFit Tutorial Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <!-- Accordion Guide -->
+                <div class="lg:col-span-5 glass-panel p-6 rounded-3xl space-y-4">
+                    <h3 class="font-bold text-white text-sm font-heading">Quick Reference Manual</h3>
+
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3 bg-slate-900/80 rounded-2xl border border-slate-800 space-y-1">
+                            <span class="font-extrabold text-cyan-400 uppercase tracking-wider block">1. Set Health Goal</span>
+                            <p class="text-slate-400">Select 'Hypertrophy', 'Fat Loss', or 'Agility' in Tab 1 for customized macros and daily meal plans.</p>
+                        </div>
+                        <div class="p-3 bg-slate-900/80 rounded-2xl border border-slate-800 space-y-1">
+                            <span class="font-extrabold text-indigo-400 uppercase tracking-wider block">2. Master Combat Arts</span>
+                            <p class="text-slate-400">Switch between 9 martial arts in Tab 2 to study stances, tactics, and consult Sensei AI.</p>
+                        </div>
+                        <div class="p-3 bg-slate-900/80 rounded-2xl border border-slate-800 space-y-1">
+                            <span class="font-extrabold text-purple-400 uppercase tracking-wider block">3. Study & Reminder Tools</span>
+                            <p class="text-slate-400">Use the Pomodoro timer and study reminder suite in Tab 4 during homework sessions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-6 mt-12 text-center text-xs text-slate-500">
+        <p class="font-extrabold uppercase tracking-widest text-slate-400">⚡ APEXFIT HUB — Holistic Athletic & Cognitive Suite</p>
+        <p class="mt-1 text-[10px]">Powered by Gemini 3 AI & Advanced Human Performance Metrics</p>
+    </footer>
+
+    <!-- JS SCRIPT LOGIC -->
+    <script>
+        // GLOBAL APP STATE
+        const appState = {
+            profile: {
+                name: "Alex Rivera",
+                age: 18,
+                height: 178,
+                weight: 72,
+                goal: "hypertrophy",
+                gender: "male",
+                activity: 1.55
+            },
+            xp: 450,
+            maxXp: 600,
+            level: 3,
+            selectedMA: "boxing",
+            pomoTime: 25 * 60,
+            pomoActive: false,
+            pomoInterval: null,
+            pomoCount: 0,
+            flashcardIdx: 0,
+            flashcardFlipped: false,
+            reminders: [],
+            quests: [
+                { id: 0, text: "Drink 3.0L Water Target", xp: 50, done: true },
+                { id: 1, text: "Execute 20 Mins Martial Arts / Shadowboxing", xp: 75, done: true },
+                { id: 2, text: "Complete 1 Pomodoro 25-min Focus Session", xp: 60, done: false },
+                { id: 3, text: "Eat High-Protein Recovery Meal", xp: 40, done: true },
+                { id: 4, text: "8.5 Hours Sleep Schedule", xp: 50, done: false }
+            ],
+            badges: [
+                { icon: "🥊", title: "Apex Striker", desc: "Mastered Boxing Fundamentals", unlocked: true },
+                { icon: "⚡", title: "Speed Demon", desc: "Completed Sprint Drills", unlocked: true },
+                { icon: "🧠", title: "Scholar Athlete", desc: "Finished 5 Pomodoro Sessions", unlocked: false },
+                { icon: "🥗", title: "Macro Master", desc: "Hit Daily Nutrition Targets", unlocked: true }
+            ]
+        };
+
+        // MARTIAL ARTS DATABASE
+        const martialArtsDB = {
+            boxing: {
+                title: "Western Boxing",
+                category: "Striking Art",
+                origin: "Great Britain & Classical Greece",
+                level: "Foundation & Combos",
+                philosophy: "The sweet science of punch mechanics, head movement, distance control, slip defense, and footwork rhythm.",
+                techniques: [
+                    "Jab-Cross (1-2 Combo): Fundamental lead hand extension followed by rear power rotation.",
+                    "Bob & Weave: Rolling under hooks using leg bend, keeping guard high.",
+                    "Lead Hook & Rear Uppercut: Explosive short-range power punches pivoting off front foot."
+                ],
+                video: "https://www.youtube.com/embed/5T-W6yU1xsc"
+            },
+            muaythai: {
+                title: "Muay Thai (Thai Boxing)",
+                category: "Art of 8 Limbs",
+                origin: "Thailand",
+                level: "Striking & Clinch",
+                philosophy: "Utilization of fists, elbows, knees, and shins with devastating full-body momentum and clinch control.",
+                techniques: [
+                    "Thai Low Kick: Driving shin into opponent's thigh with hips rotating through.",
+                    "Teep (Push Kick): Lead foot thrust to manage distance and disrupt attacks.",
+                    "Plum Clinch & Knee Strikes: Head-control positioning to land vertical knee strikes."
+                ],
+                video: "https://www.youtube.com/embed/5T-W6yU1xsc"
+            },
+            bjj: {
+                title: "Brazilian Jiu-Jitsu (BJJ)",
+                category: "Grappling & Ground Fighting",
+                origin: "Brazil & Japan",
+                level: "Guard & Submissions",
+                philosophy: "Leverage and position control enabling a smaller athlete to submit larger opponents via chokes and joint locks.",
+                techniques: [
+                    "Closed Guard Control: Controlling opponent's posture using legs wrapped around waist.",
+                    "Closed Guard Armbar: Hips elevation and arm isolation to break elbow joint angle.",
+                    "Triangle Choke: Trapping opponent's arm and neck inside a leg triangle figure-four."
+                ],
+                video: "https://www.youtube.com/embed/5T-W6yU1xsc"
+            },
+            kravmaga: {
+                title: "Krav Maga",
+                category: "Self-Defense System",
+                origin: "Israel",
+                level: "Tactical Defense",
+                philosophy: "Instinctive tactical self-defense emphasizing simultaneous defense and counter-attack.",
+                techniques: [
+                    "360 Defense: Forearm deflects against straight or swinging strikes.",
+                    "Groin Kick & Palm Strike: Rapid counter-striking to escape dangerous situations.",
+                    "Choke Release: Plucking thumbs to break choke grip while delivering knee strikes."
+                ],
+                video: "https://www.youtube.com/embed/5T-W6yU1xsc"
+            },
+            kickboxing: {
+                title: "Kickboxing & Savate",
+                category: "Hybrid Striking",
+                origin: "Japan & France",
+                level: "Dynamic Combinations",
+                philosophy: "Blending traditional Western Boxing punches with fluid high kick mechanics and sweeping motions.",
+                techniques: [
+                    "Roundhouse Kick to Head: High whip rotation utilizing core and hip flexibility.",
+                    "Spinning Back Kick: Quick torso rotation delivering heel thrust to target body.",
+                    "Punch-to-Kick Transitions: Hiding low kicks behind Jab-Cross combinations."
+                ],
+                video: "https://www.youtube.com/embed/5T-W6yU1xsc"
+            },
+            mma: {
+                title: "Mixed Martial Arts (MMA)",
+                category: "All-Round Combat",
+                origin: "Global",
+                level: "Transition & Takedowns",
+                philosophy: "Seamless integration of striking, wrestling takedowns, cage control, and ground submission defense.",
+                techniques: [
+                    "Double Leg Takedown: Level change, shooting under punches to drive opponent down.",
+                    "Sprawl Defense: Driving hips to mat to defend against incoming takedown shoots.",
+                    "Ground and Pound: Posturing inside guard to deliver controlled strikes."
+                ],
+                video: "https://www.youtube.com/embed/5T-W6yU1xsc"
+            },
+            taekwondo: {
+                title: "Taekwondo & Karate",
+                category: "Traditional Kicking & Katas",
+                origin: "Korea & Japan",
+                level: "Form & Kick Speed",
+                philosophy: "Precision, high-speed kicks, mental discipline, and formal stance execution.",
+                techniques: [
+                    "Axe Kick: Elevating leg straight up and snapping down with heel impact.",
+                    "Side Kick (Yop Chagi): Chambering knee and thrusting heel with side hip alignment.",
+                    "Kata/Poomsae: Form sets emphasizing balance, stance depth, and blocks."
+                ],
+                video: "https://www.youtube.com/embed/5T-W6yU1xsc"
+            },
+            wingchun: {
+                title: "Wing Chun & Kung Fu",
+                category: "Close-Range Trapping",
+                origin: "China",
+                level: "Centerline Flow",
+                philosophy: "Defending the body's centerline using rapid hand trapping, simultaneous block and punch.",
+                techniques: [
+                    "Chain Punches: Rapid continuous centerline straight strikes.",
+                    "Tan Sau / Pak Sau: Palm and deflection traps controlling opponent's arms.",
+                    "Wooden Dummy (Muk Yan Jong) Drills: Conditioning forearm angles and stance roots."
+                ],
+                video: "https://www.youtube.com/embed/5T-W6yU1xsc"
+            },
+            capoeira: {
+                title: "Capoeira & JKD",
+                category: "Acrobatic & Intercepting",
+                origin: "Brazil & Jeet Kune Do",
+                level: "Agility & Direct Strike",
+                philosophy: "Rhythmic movement (Ginga), deceptive kicks, combined with Jeet Kune Do's principle of 'way of the intercepting fist'.",
+                techniques: [
+                    "Ginga Footwork: Continuous triangular movement keeping momentum unpredictable.",
+                    "Meia Lua de Compasso: Spinning crescent sweep kick with hands planted on mat.",
+                    "Intercepting Lead Punch: Striking opponent at the onset of their intended movement."
+                ],
+                video: "https://www.youtube.com/embed/5T-W6yU1xsc"
+            }
+        };
+
+        // EXERCISE VIDEO LIBRARY
+        const studioVideos = [
+            { id: "v1", cat: "speed", title: "100m Sprint Explosive Acceleration", url: "https://www.youtube.com/embed/5T-W6yU1xsc", desc: "Sprint mechanics and drive-phase drills." },
+            { id: "v2", cat: "strength", title: "Hypertrophy Chest & Triceps Workout", url: "https://www.youtube.com/embed/5T-W6yU1xsc", desc: "Barbell bench press & cable chest flys." },
+            { id: "v3", cat: "combat", title: "Heavy Bag Boxing Combinations", url: "https://www.youtube.com/embed/5T-W6yU1xsc", desc: "3-minute round shadowboxing and bag work." },
+            { id: "v4", cat: "mobility", title: "Full Body Flexibility & Hip Opener", url: "https://www.youtube.com/embed/5T-W6yU1xsc", desc: "15-minute static stretch routine for kicking height." }
+        ];
+
+        // FLASHCARDS
+        const flashcardsDB = [
+            { q: "What is the primary function of Quadriceps during sprinting?", a: "Extending the knee joint during the drive phase." },
+            { q: "Which energy system powers short 10-second explosive sprints?", a: "The ATP-CP (Creatine Phosphate) Anaerobic System." },
+            { q: "What is Progressive Overload in hypertrophy strength training?", a: "Gradually increasing weight, reps, or volume over time." },
+            { q: "Why is post-workout Protein intake critical for muscle repair?", a: "It supplies Essential Amino Acids (EAAs) to trigger Muscle Protein Synthesis." }
+        ];
+
+        // TAB SWITCHING
+        function switchTab(tabId) {
+            const tabs = ['tab-onboarding', 'tab-combat', 'tab-workout', 'tab-study', 'tab-tracker', 'tab-guide'];
+            tabs.forEach(t => {
+                const el = document.getElementById(t);
+                const btn = document.getElementById(`btn-${t}`);
+                const mobBtn = document.getElementById(`mob-btn-${t}`);
+
+                if (t === tabId) {
+                    el.classList.remove('hidden');
+                    if (btn) btn.classList.add('active');
+                    if (mobBtn) mobBtn.classList.add('active');
+                } else {
+                    el.classList.add('hidden');
+                    if (btn) btn.classList.remove('active');
+                    if (mobBtn) mobBtn.classList.remove('active');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // TOAST NOTIFICATIONS
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'glass-panel border border-cyan-500/40 text-white px-4 py-3 rounded-2xl text-xs font-bold shadow-2xl flex items-center space-x-2 animate-bounce';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-cyan-400"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // TAB 1: HEALTH ENGINE & GOALS
+        function calculateHealthEngine(e) {
+            if (e) e.preventDefault();
+            
+            appState.profile.name = document.getElementById('inp-name').value;
+            appState.profile.age = parseInt(document.getElementById('inp-age').value);
+            appState.profile.height = parseInt(document.getElementById('inp-height').value);
+            appState.profile.weight = parseInt(document.getElementById('inp-weight').value);
+            appState.profile.goal = document.getElementById('inp-goal').value;
+            appState.profile.gender = document.getElementById('inp-gender').value;
+            appState.profile.activity = parseFloat(document.getElementById('inp-activity').value);
+
+            renderHealthOutputs();
+            showToast("Health Goal Engine Updated!");
+        }
+
+        function renderHealthOutputs() {
+            const { weight, height, age, goal, activity, gender } = appState.profile;
+            
+            // BMI Calculation
+            const hM = height / 100;
+            const bmi = (weight / (hM * hM)).toFixed(1);
+            document.getElementById('out-bmi').innerText = bmi;
+
+            let bmiStatus = "Healthy Weight";
+            if (bmi < 18.5) bmiStatus = "Underweight";
+            else if (bmi >= 25 && bmi < 30) bmiStatus = "Overweight";
+            else if (bmi >= 30) bmiStatus = "Obese";
+            document.getElementById('out-bmi-status').innerText = bmiStatus;
+
+            // BMR (Mifflin-St Jeor)
+            let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+            bmr += (gender === 'male') ? 5 : -161;
+            let tdee = Math.round(bmr * activity);
+
+            // Goal Adjustments
+            let targetCal = tdee;
+            let pPct = 30, cPct = 50, fPct = 20;
+            let goalTag = "Maintenance Plan";
+            let calNote = "TDEE Equilibrium";
+
+            if (goal === 'hypertrophy') {
+                targetCal += 300;
+                pPct = 35; cPct = 45; fPct = 20;
+                goalTag = "Hypertrophy Mass Plan";
+                calNote = "+300 Surplus";
+            } else if (goal === 'fatloss') {
+                targetCal -= 450;
+                pPct = 40; cPct = 35; fPct = 25;
+                goalTag = "Fat Loss & Shred";
+                calNote = "-450 Deficit";
+            } else if (goal === 'bulk') {
+                targetCal += 600;
+                pPct = 30; cPct = 50; fPct = 20;
+                goalTag = "Heavy Bulk Plan";
+                calNote = "+600 High Surplus";
+            } else if (goal === 'healthy_fat') {
+                targetCal += 400;
+                pPct = 25; cPct = 50; fPct = 25;
+                goalTag = "Healthy Fat & Weight Gain";
+                calNote = "+400 Surplus";
+            } else if (goal === 'agility') {
+                targetCal += 200;
+                pPct = 30; cPct = 55; fPct = 15;
+                goalTag = "Speed & Athletic Fuel";
+                calNote = "High Carb Energy";
+            }
+
+            document.getElementById('out-calories').innerText = `${targetCal.toLocaleString()} kcal`;
+            document.getElementById('out-cal-note').innerText = calNote;
+            document.getElementById('out-goal-tag').innerText = goalTag;
+
+            // Hydration & Sleep
+            document.getElementById('out-water').innerText = `${(weight * 0.045).toFixed(1)} Liters`;
+            document.getElementById('out-sleep').innerText = age < 19 ? "8.5 - 9.5 Hrs" : "7.5 - 8.5 Hrs";
+
+            // Macros in Grams
+            const pGrams = Math.round((targetCal * (pPct / 100)) / 4);
+            const cGrams = Math.round((targetCal * (cPct / 100)) / 4);
+            const fGrams = Math.round((targetCal * (fPct / 100)) / 9);
+
+            document.getElementById('macro-protein').innerText = `${pGrams}g`;
+            document.getElementById('macro-carbs').innerText = `${cGrams}g`;
+            document.getElementById('macro-fats').innerText = `${fGrams}g`;
+
+            document.getElementById('bar-protein').style.width = `${pPct}%`;
+            document.getElementById('bar-carbs').style.width = `${cPct}%`;
+            document.getElementById('bar-fats').style.width = `${fPct}%`;
+
+            // Meal Blueprint
+            const mealContainer = document.getElementById('meal-plan-container');
+            let meals = [];
+
+            if (goal === 'fatloss') {
+                meals = [
+                    { time: "07:30 AM", title: "Shred Breakfast", desc: "4 Egg White Omelet + Spinach + 1 Slice Whole Grain Toast" },
+                    { time: "01:00 PM", title: "Lean Lunch", desc: "200g Grilled Chicken Breast + Large Green Salad + Olive Oil Vinaigrette" },
+                    { time: "05:00 PM", title: "Pre-Workout Fuel", desc: "1 Scoop Whey Protein + 1/2 Apple" },
+                    { time: "08:00 PM", title: "Lean Dinner", desc: "Baked Salmon / Tofu + Steamed Broccoli & Asparagus" }
+                ];
+            } else if (goal === 'agility' || goal === 'hypertrophy') {
+                meals = [
+                    { time: "07:30 AM", title: "Power Breakfast", desc: "Oatmeal with Blueberries, Whey Protein, Honey & Almond Butter" },
+                    { time: "01:00 PM", title: "Athlete Fuel Lunch", desc: "Turkey/Tofu Bowl with Brown Rice, Avocado & Black Beans" },
+                    { time: "05:00 PM", title: "Performance Snack", desc: "Greek Yogurt with Granola & Banana" },
+                    { time: "08:00 PM", title: "Recovery Dinner", desc: "Lean Steak or Salmon + Sweet Potato Mash + Roasted Zucchini" }
+                ];
+            } else {
+                meals = [
+                    { time: "08:00 AM", title: "High-Calorie Start", desc: "3 Whole Eggs + Avocado Toast + Peanut Butter Whole Milk Smoothie" },
+                    { time: "01:30 PM", title: "Bulking Meal", desc: "Double Chicken / Cottage Cheese Rice Bowl + Extra Virgin Olive Oil" },
+                    { time: "05:30 PM", title: "Energy Snack", desc: "Handful of Walnuts, Dates & Protein Shake" },
+                    { time: "08:30 PM", title: "Density Dinner", desc: "Pasta with Lean Ground Beef or Lentils + Whole Milk Cheese" }
+                ];
+            }
+
+            mealContainer.innerHTML = meals.map(m => `
+                <div class="p-3 bg-slate-900/70 rounded-2xl border border-slate-800 flex items-start space-x-3">
+                    <span class="text-[10px] font-extrabold text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-md border border-cyan-500/20 whitespace-nowrap">${m.time}</span>
+                    <div>
+                        <h4 class="text-xs font-bold text-white">${m.title}</h4>
+                        <p class="text-slate-400 mt-0.5">${m.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // TAB 2: MARTIAL ARTS COMBAT MASTER
+        function renderMartialArtsButtons() {
+            const container = document.getElementById('martial-arts-buttons');
+            const keys = Object.keys(martialArtsDB);
+
+            container.innerHTML = keys.map(k => `
+                <button onclick="selectMartialArt('${k}')" id="ma-btn-${k}" class="p-2.5 rounded-2xl border text-center transition-all ${k === appState.selectedMA ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300 font-extrabold' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'}">
+                    <span class="block text-xs uppercase tracking-wider">${martialArtsDB[k].title.split(' ')[0]}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectMartialArt(key) {
+            appState.selectedMA = key;
+            renderMartialArtsButtons();
+
+            const ma = martialArtsDB[key];
+            document.getElementById('ma-title').innerText = ma.title;
+            document.getElementById('ma-category').innerText = ma.category;
+            document.getElementById('ma-origin').innerText = `Origin: ${ma.origin}`;
+            document.getElementById('ma-level').innerText = ma.level;
+            document.getElementById('ma-philosophy').innerText = ma.philosophy;
+            document.getElementById('ma-iframe').src = ma.video;
+
+            const techList = document.getElementById('ma-techniques-list');
+            techList.innerHTML = ma.techniques.map(t => `
+                <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 text-xs text-slate-300 flex items-start space-x-2">
+                    <i class="fa-solid fa-chevron-right text-cyan-400 mt-0.5"></i>
+                    <span>${t}</span>
+                </div>
+            `).join('');
+        }
+
+        async function handleCombatAIChat(e) {
+            e.preventDefault();
+            const input = document.getElementById('combat-ai-input');
+            const chat = document.getElementById('ai-combat-chat');
+            const text = input.value.trim();
+            if (!text) return;
+
+            chat.innerHTML += `
+                <div class="flex items-start justify-end space-x-2">
+                    <div class="bg-cyan-600 text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] leading-relaxed">
+                        ${text}
+                    </div>
+                </div>
+            `;
+            input.value = '';
+            chat.scrollTop = chat.scrollHeight;
+
+            const loadId = 'load-' + Date.now();
+            chat.innerHTML += `
+                <div id="${loadId}" class="flex items-start space-x-2">
+                    <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">S</div>
+                    <div class="bg-slate-900 p-3 rounded-2xl rounded-tl-none text-slate-500 italic border border-slate-800">
+                        Analyzing technique mechanics... 🥋
+                    </div>
+                </div>
+            `;
+            chat.scrollTop = chat.scrollHeight;
+
+            try {
+                const systemPrompt = "You are Sensei AI, an expert martial arts master covering Boxing, BJJ, Muay Thai, Karate, and Krav Maga. Provide punchy, tactical, technique-focused coaching advice.";
+                const apiKey = "";
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: text }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+
+                const data = await response.json();
+                const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Maintain your guard high and pivot through your hips for maximum torque.";
+                
+                document.getElementById(loadId).remove();
+                chat.innerHTML += `
+                    <div class="flex items-start space-x-2">
+                        <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">S</div>
+                        <div class="bg-slate-900 p-3 rounded-2xl rounded-tl-none text-slate-300 border border-slate-800 leading-relaxed">
+                            ${reply.replace(/\n/g, '<br>')}
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                document.getElementById(loadId).remove();
+                chat.innerHTML += `
+                    <div class="flex items-start space-x-2">
+                        <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">S</div>
+                        <div class="bg-slate-900 p-3 rounded-2xl rounded-tl-none text-slate-300 border border-slate-800">
+                            Always keep your non-striking hand tucked against your chin to protect against counter hooks!
+                        </div>
+                    </div>
+                `;
+            }
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        // TAB 3: VIDEO STUDIO
+        function renderStudioVideos(filter = 'all') {
+            const container = document.getElementById('studio-video-grid');
+            const vids = filter === 'all' ? studioVideos : studioVideos.filter(v => v.cat === filter);
+
+            container.innerHTML = vids.map(v => `
+                <div class="glass-panel p-4 rounded-3xl space-y-3 border border-slate-800">
+                    <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black shadow-inner border border-slate-800">
+                        <iframe class="w-full h-full" src="${v.url}" title="${v.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2 py-0.5 rounded">${v.cat}</span>
+                        <h4 class="font-bold text-sm text-white mt-1">${v.title}</h4>
+                        <p class="text-xs text-slate-400 mt-0.5">${v.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterStudioVideos(cat) {
+            renderStudioVideos(cat);
+        }
+
+        function searchCustomVideo() {
+            const query = document.getElementById('studio-search-input').value.trim();
+            if (!query) return;
+            
+            const container = document.getElementById('studio-video-grid');
+            container.innerHTML = `
+                <div class="lg:col-span-3 glass-panel p-6 rounded-3xl text-center space-y-4">
+                    <h4 class="text-sm font-bold text-white">Search Result for: "${query}"</h4>
+                    <div class="aspect-video max-w-2xl mx-auto rounded-2xl overflow-hidden bg-black border border-slate-800">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/5T-W6yU1xsc" title="Custom Search Video" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+            `;
+            showToast("Custom Video Result Loaded");
+        }
+
+        // TAB 4: POMODORO & STUDY REMINDERS
+        function togglePomoTimer() {
+            const btn = document.getElementById('pomo-start-btn');
+            if (appState.pomoActive) {
+                clearInterval(appState.pomoInterval);
+                appState.pomoActive = false;
+                btn.innerHTML = `<i class="fa-solid fa-play mr-1"></i> Start Session`;
+                document.getElementById('pomo-status-text').innerText = "Timer Paused";
+            } else {
+                appState.pomoActive = true;
+                btn.innerHTML = `<i class="fa-solid fa-pause mr-1"></i> Pause`;
+                document.getElementById('pomo-status-text').innerText = "Study Focus Active 🧠";
+                appState.pomoInterval = setInterval(() => {
+                    if (appState.pomoTime > 0) {
+                        appState.pomoTime--;
+                        updatePomoDisplay();
+                    } else {
+                        clearInterval(appState.pomoInterval);
+                        appState.pomoActive = false;
+                        appState.pomoCount++;
+                        document.getElementById('study-session-count').innerText = `Sessions: ${appState.pomoCount} Completed`;
+                        showToast("Pomodoro Finished! Take a 5-min Stretch Break.");
+                        resetPomoTimer();
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetPomoTimer() {
+            clearInterval(appState.pomoInterval);
+            appState.pomoActive = false;
+            appState.pomoTime = 25 * 60;
+            updatePomoDisplay();
+            document.getElementById('pomo-start-btn').innerHTML = `<i class="fa-solid fa-play mr-1"></i> Start Session`;
+            document.getElementById('pomo-status-text').innerText = "Ready to Focus";
+        }
+
+        function updatePomoDisplay() {
+            const m = Math.floor(appState.pomoTime / 60).toString().padStart(2, '0');
+            const s = (appState.pomoTime % 60).toString().padStart(2, '0');
+            document.getElementById('pomo-timer-display').innerText = `${m}:${s}`;
+        }
+
+        function addStudyReminder(e) {
+            e.preventDefault();
+            const title = document.getElementById('rem-title').value;
+            const mins = document.getElementById('rem-minutes').value;
+            
+            appState.reminders.push({ title, mins, id: Date.now() });
+            renderReminders();
+            document.getElementById('rem-title').value = '';
+            showToast(`Reminder set for ${mins} mins!`);
+        }
+
+        function renderReminders() {
+            const container = document.getElementById('reminders-list');
+            if (appState.reminders.length === 0) {
+                container.innerHTML = `<p class="text-slate-500 italic">No study reminders active.</p>`;
+                return;
+            }
+            container.innerHTML = appState.reminders.map(r => `
+                <div class="p-2.5 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-between">
+                    <span class="text-white font-bold">${r.title}</span>
+                    <span class="text-purple-400 font-extrabold bg-purple-500/10 px-2 py-0.5 rounded">${r.mins}m alert</span>
+                </div>
+            `).join('');
+        }
+
+        function renderFlashcard() {
+            const card = flashcardsDB[appState.flashcardIdx];
+            const textEl = document.getElementById('flashcard-display');
+            textEl.innerText = appState.flashcardFlipped ? card.a : card.q;
+            document.getElementById('card-index-indicator').innerText = `Card ${appState.flashcardIdx + 1} of ${flashcardsDB.length}`;
+        }
+
+        function flipStudyCard() {
+            appState.flashcardFlipped = !appState.flashcardFlipped;
+            renderFlashcard();
+        }
+
+        function nextStudyCard() {
+            appState.flashcardIdx = (appState.flashcardIdx + 1) % flashcardsDB.length;
+            appState.flashcardFlipped = false;
+            renderFlashcard();
+        }
+
+        function prevStudyCard() {
+            appState.flashcardIdx = (appState.flashcardIdx - 1 + flashcardsDB.length) % flashcardsDB.length;
+            appState.flashcardFlipped = false;
+            renderFlashcard();
+        }
+
+        // TAB 5: GAMIFICATION & BADGES
+        function renderQuests() {
+            const container = document.getElementById('quest-checklist-container');
+            container.innerHTML = appState.quests.map(q => `
+                <div class="p-4 bg-slate-900/60 rounded-2xl border border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <input type="checkbox" onchange="toggleQuest(${q.id})" ${q.done ? 'checked' : ''} class="w-5 h-5 accent-cyan-400 rounded cursor-pointer">
+                        <span class="text-xs font-bold text-slate-200 ${q.done ? 'line-through text-slate-500' : ''}">${q.text}</span>
+                    </div>
+                    <span class="text-[10px] font-extrabold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-full">+${q.xp} XP</span>
+                </div>
+            `).join('');
+
+            const doneCount = appState.quests.filter(q => q.done).length;
+            document.getElementById('quest-count-badge').innerText = `${doneCount} / ${appState.quests.length} Done`;
+        }
+
+        function toggleQuest(id) {
+            const quest = appState.quests.find(q => q.id === id);
+            if (quest) {
+                quest.done = !quest.done;
+                appState.xp += quest.done ? quest.xp : -quest.xp;
+                renderQuests();
+                renderXP();
+            }
+        }
+
+        function renderXP() {
+            document.getElementById('user-xp-val').innerText = `${appState.xp} / ${appState.maxXp} XP`;
+            document.getElementById('xp-num-display').innerText = `${appState.xp} / ${appState.maxXp} XP`;
+            const pct = Math.min(100, Math.round((appState.xp / appState.maxXp) * 100));
+            document.getElementById('xp-progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderBadges() {
+            const container = document.getElementById('badges-grid-container');
+            container.innerHTML = appState.badges.map(b => `
+                <div class="p-4 rounded-2xl border ${b.unlocked ? 'bg-cyan-500/10 border-cyan-500/30' : 'bg-slate-900 border-slate-800 opacity-40'} text-center space-y-1">
+                    <span class="text-3xl block">${b.icon}</span>
+                    <h4 class="text-xs font-bold text-white">${b.title}</h4>
+                    <p class="text-[10px] text-slate-400">${b.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // INITIALIZATION
+        window.onload = function() {
+            renderHealthOutputs();
+            renderMartialArtsButtons();
+            selectMartialArt('boxing');
+            renderStudioVideos();
+            renderReminders();
+            renderFlashcard();
+            renderQuests();
+            renderXP();
+            renderBadges();
+        };
+    </script>
+</body>
+</html>
